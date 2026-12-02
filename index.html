@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090d">
-<title>M.B. Stiles Portfolio</title>
-<meta name="description" content="M.B. Stiles personal design portfolio: illustrative mechanisms, CAD studies, and interactive simulations.">
+<title>M.B. Stiles Design | Technical Portfolio</title>
+<meta name="description" content="M.B. Stiles Design personal portfolio: illustrative mechanisms, CAD studies, and interactive simulations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -510,8 +510,9 @@ body.bp .tag{background:rgba(11,38,70,.85)}
       <h2>Design studies &amp; portfolio.</h2>
       <p class="body">Personal design studies and prototypes. Models, drawings and simulations are illustrative and have not been established as suitable for fabrication, safety-critical decisions or operational use. No professional engineering services are offered here.</p>
       <div class="card">
-        <a href="https://designeng.org" target="_blank" rel="noopener"><span class="k">Studio</span><span class="v">Design studio information</span><span class="arr">↗</span></a>
-        <a href="https://github.com/mbstilesengineering" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">mbstilesengineering</span><span class="arr">↗</span></a>
+        <a href="https://productdev.org" target="_blank" rel="noopener"><span class="k">Studio</span><span class="v">productDev studio information</span><span class="arr">↗</span></a>
+        <a href="mailto:mbstilesdesign@gmail.com"><span class="k">Email</span><span class="v">Personal / employment inquiries</span><span class="arr">→</span></a>
+        <a href="https://github.com/mbstilesdesign" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">mbstilesdesign</span><span class="arr">↗</span></a>
       </div>
       <div class="cta next"><button class="btn" type="button" data-back>← Back to <span id="back-name">Linkage leg</span></button></div>
       <p class="foot">© 2026 M.B. Stiles</p>
@@ -902,7 +903,7 @@ skillPanel.tick = () => skillBars.forEach(m => { m.scale.z = Math.max(.01, skill
 const contact = new Panel(112);
 contact.layer(0, (ctx, w, h) => glass(ctx, w, h));
 contact.layer(8, (ctx, w) => { lift(ctx, true); font(ctx, 'label', 8.5); ctx.fillStyle = COL.amber; spaced(ctx, 'PORTFOLIO INFORMATION', 14, 20, 1);
-  font(ctx, 'mono', 10.5); ctx.fillStyle = COL.ink; ctx.fillText('Personal design studies', 14, 46); ctx.fillText('Illustrative models only', 14, 66); ctx.fillStyle = COL.dim; ctx.fillText('github.com/mbstilesengineering', 14, 86); lift(ctx, false); });
+  font(ctx, 'mono', 10.5); ctx.fillStyle = COL.ink; ctx.fillText('Personal design studies', 14, 46); ctx.fillText('Illustrative models only', 14, 66); ctx.fillStyle = COL.dim; ctx.fillText('github.com/mbstilesdesign', 14, 86); lift(ctx, false); });
 
 const exAbout = makeExhibit({ id:'about', name:'About', x:P3x, center:W3, R:380, yaw:0, ped:ped3, spot:spot3, hitR:400,
   titleText:'M.B. Stiles', titleSub:'portfolio · mechanisms + simulation', titleY:ped3.top + 440, panels:[about, skillPanel, contact] });

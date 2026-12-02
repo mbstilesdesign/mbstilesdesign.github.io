@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="M.B. Stiles: engineering portfolio of printable mechanisms and machines, in an interactive 3D gallery.">
-<title>M.B. Stiles Portfolio</title>
+<meta name="description" content="M.B. Stiles Design: illustrative CAD and mechanical design studies in an interactive 3D gallery.">
+<title>M.B. Stiles Design | Technical Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: full-bleed WebGL gallery with a thin HUD. Panels live in a screen-pinned 3D layer rendered over the hall.
@@ -494,8 +494,8 @@ const tgt3 = new THREE.Object3D(); tgt3.position.copy(W3); const spot3 = spot(P3
 
 const about = new Panel(184);
 about.layer(0, (ctx, w, h) => glass(ctx, w, h));
-about.layer(8, (ctx, w) => { heading(ctx, w, 'R&D · Product Development', 'M.B. Stiles'); font(ctx, 'body', 10); ctx.fillStyle = COL.dim;
-  wrap(ctx, 'I develop mechanical and electromechanical concepts through CAD assemblies, FEA, rapid prototyping, manufacturing insight and custom software tools.', 14, 64, w - 28, 13.5); });
+about.layer(8, (ctx, w) => { heading(ctx, w, 'Personal design studies', 'M.B. Stiles'); font(ctx, 'body', 10); ctx.fillStyle = COL.dim;
+  wrap(ctx, 'Personal CAD, FEA and prototype studies for demonstration only. No professional engineering services are offered.', 14, 64, w - 28, 13.5); });
 const chips = ['CAD assemblies', 'FEA', 'Prototyping', 'Manufacturing', 'Mechatronics', 'Software'];
 const chipRects = (() => { const c = document.createElement('canvas').getContext('2d'); font(c, 'label', 9.5); let x = 14, y = 121; const out = [];
   for (const t of chips){ const w = c.measureText(t.toUpperCase()).width + 16; if (x + w > PW - 14){ x = 14; y += 22; } out.push({t, x, y, w, h:18}); x += w + 6; } return out; })();
@@ -508,7 +508,7 @@ const skills = [['CAD assemblies', .82], ['FEA / analysis', .82], ['Prototyping'
 const skillPanel = new Panel(206);
 const sk = { L:104, R:PW - 40, T:66, row:22 };
 skillPanel.layer(0, (ctx, w, h) => glass(ctx, w, h));
-skillPanel.layer(12, (ctx, w) => { heading(ctx, w, 'Engineering · Development', 'Skills');
+skillPanel.layer(12, (ctx, w) => { heading(ctx, w, 'Technical · Development', 'Skills');
   skills.forEach(([n], i) => { const y = sk.T + i * sk.row + 6; fit(ctx, 'body', n, 9.5, sk.L - 22); ctx.fillStyle = COL.ink; ctx.fillText(n, 14, y + 3); }); });
 const skillBars = [];
 skills.forEach(([n, v], i) => {
@@ -521,8 +521,8 @@ skillPanel.tick = () => skillBars.forEach(m => { m.scale.z = Math.max(.01, skill
 
 const contact = new Panel(112);
 contact.layer(0, (ctx, w, h) => glass(ctx, w, h));
-contact.layer(8, (ctx, w) => { lift(ctx, true); font(ctx, 'label', 8.5); ctx.fillStyle = COL.amber; spaced(ctx, 'ENGINEERING CONTACT', 14, 20, 1);
-  font(ctx, 'mono', 10.5); ctx.fillStyle = COL.ink; ctx.fillText('designeng.org', 14, 46); ctx.fillText('mbstilesengineering@gmail.com', 14, 66); ctx.fillStyle = COL.dim; ctx.fillText('github.com/mbstilesengineering', 14, 86); lift(ctx, false); });
+contact.layer(8, (ctx, w) => { lift(ctx, true); font(ctx, 'label', 8.5); ctx.fillStyle = COL.amber; spaced(ctx, 'PERSONAL CONTACT', 14, 20, 1);
+  font(ctx, 'mono', 10.5); ctx.fillStyle = COL.ink; ctx.fillText('productdev.org', 14, 46); ctx.fillText('mbstilesdesign@gmail.com', 14, 66); ctx.fillStyle = COL.dim; ctx.fillText('github.com/mbstilesdesign', 14, 86); lift(ctx, false); });
 
 const exAbout = makeExhibit({ id:'about', name:'About', x:P3x, center:W3, R:380, yaw:0, ped:ped3, spot:spot3, hitR:400,
   titleText:'M.B. Stiles', titleSub:'portfolio · mechanisms + simulation', titleY:ped3.top + 440, panels:[about, skillPanel, contact] });
