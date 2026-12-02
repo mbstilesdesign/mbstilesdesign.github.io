@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090d">
 <title>M.B. Stiles Portfolio</title>
-<meta name="description" content="M.B. Stiles — mechanical design portfolio: eleven mechanisms and products, explorable in 3D.">
+<meta name="description" content="M.B. Stiles personal design portfolio: illustrative mechanisms, CAD studies, and interactive simulations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
+.portfolio-scope{position:fixed;bottom:0;left:0;right:0;z-index:7;padding:4px 12px;background:#07090de8;color:#c3cbd7;text-align:center;font:10px/1.4 system-ui,sans-serif;pointer-events:none}
 /* Layout: one fixed WebGL stage; story panels scroll over it and drive the camera. Single dark "machined steel" look, with a blueprint mode. */
 :root{
   color-scheme: dark;
@@ -402,6 +403,7 @@ body.bp .tag{background:rgba(11,38,70,.85)}
 .status.err{color:#e8766b}
 </style>
 
+<div class="portfolio-scope">Personal design studies · Illustrative models and simulations · Not validated for fabrication or service</div>
 <div class="loading" id="loading">Machining parts</div>
 <div class="stage-bg"></div>
 <div class="stage-bp"></div>
@@ -495,7 +497,7 @@ body.bp .tag{background:rgba(11,38,70,.85)}
   <section id="specs" class="sec" data-proj="jansen" data-orbit="1">
     <div class="panel right">
       <p class="eyebrow">Specifications</p>
-      <h2>Built to print.</h2>
+      <h2>Prototype geometry.</h2>
       <dl class="specs" id="specs-dl"></dl>
     </div>
   </section>
@@ -505,11 +507,10 @@ body.bp .tag{background:rgba(11,38,70,.85)}
   <section id="contact" class="sec" data-proj="contact" data-orbit="0">
     <div class="panel">
       <p class="eyebrow">Contact</p>
-      <h2>Let's build the next one.</h2>
-      <p class="body">More mechanisms are on the bench. For projects, collaborations and work inquiries:</p>
+      <h2>Design studies &amp; portfolio.</h2>
+      <p class="body">Personal design studies and prototypes. Models, drawings and simulations are illustrative and have not been established as suitable for fabrication, safety-critical decisions or operational use. No professional engineering services are offered here.</p>
       <div class="card">
-        <a href="https://designeng.org" target="_blank" rel="noopener"><span class="k">Studio</span><span class="v">designeng.org</span><span class="arr">↗</span></a>
-        <a href="mailto:mbstilesengineering@gmail.com"><span class="k">Email</span><span class="v">mbstilesengineering@gmail.com</span><span class="arr">→</span></a>
+        <a href="https://designeng.org" target="_blank" rel="noopener"><span class="k">Studio</span><span class="v">Design studio information</span><span class="arr">↗</span></a>
         <a href="https://github.com/mbstilesengineering" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">mbstilesengineering</span><span class="arr">↗</span></a>
       </div>
       <div class="cta next"><button class="btn" type="button" data-back>← Back to <span id="back-name">Linkage leg</span></button></div>
@@ -873,8 +874,8 @@ const tgt3 = new THREE.Object3D(); tgt3.position.copy(W3); const spot3 = spot(P3
 
 const about = new Panel(184);
 about.layer(0, (ctx, w, h) => glass(ctx, w, h));
-about.layer(8, (ctx, w) => { heading(ctx, w, 'R&D · Product Development', 'M.B. Stiles'); font(ctx, 'body', 10); ctx.fillStyle = COL.dim;
-  wrap(ctx, 'I develop mechanical and electromechanical concepts through CAD assemblies, FEA, rapid prototyping, manufacturing insight and custom software tools.', 14, 64, w - 28, 13.5); });
+about.layer(8, (ctx, w) => { heading(ctx, w, 'Personal design studies', 'M.B. Stiles'); font(ctx, 'body', 10); ctx.fillStyle = COL.dim;
+  wrap(ctx, 'My portfolio explores CAD assemblies, illustrative analysis, prototyping, manufacturing concepts and software. Studies are for demonstration only.', 14, 64, w - 28, 13.5); });
 const chips = ['CAD assemblies', 'FEA', 'Prototyping', 'Manufacturing', 'Mechatronics', 'Software'];
 const chipRects = (() => { const c = document.createElement('canvas').getContext('2d'); font(c, 'label', 9.5); let x = 14, y = 121; const out = [];
   for (const t of chips){ const w = c.measureText(t.toUpperCase()).width + 16; if (x + w > PW - 14){ x = 14; y += 22; } out.push({t, x, y, w, h:18}); x += w + 6; } return out; })();
@@ -887,7 +888,7 @@ const skills = [['CAD assemblies', .82], ['FEA / analysis', .82], ['Prototyping'
 const skillPanel = new Panel(206);
 const sk = { L:104, R:PW - 40, T:66, row:22 };
 skillPanel.layer(0, (ctx, w, h) => glass(ctx, w, h));
-skillPanel.layer(12, (ctx, w) => { heading(ctx, w, 'Engineering · Development', 'Skills');
+skillPanel.layer(12, (ctx, w) => { heading(ctx, w, 'Design · Development', 'Skills');
   skills.forEach(([n], i) => { const y = sk.T + i * sk.row + 6; fit(ctx, 'body', n, 9.5, sk.L - 22); ctx.fillStyle = COL.ink; ctx.fillText(n, 14, y + 3); }); });
 const skillBars = [];
 skills.forEach(([n, v], i) => {
@@ -900,8 +901,8 @@ skillPanel.tick = () => skillBars.forEach(m => { m.scale.z = Math.max(.01, skill
 
 const contact = new Panel(112);
 contact.layer(0, (ctx, w, h) => glass(ctx, w, h));
-contact.layer(8, (ctx, w) => { lift(ctx, true); font(ctx, 'label', 8.5); ctx.fillStyle = COL.amber; spaced(ctx, 'ENGINEERING CONTACT', 14, 20, 1);
-  font(ctx, 'mono', 10.5); ctx.fillStyle = COL.ink; ctx.fillText('designeng.org', 14, 46); ctx.fillText('mbstilesengineering@gmail.com', 14, 66); ctx.fillStyle = COL.dim; ctx.fillText('github.com/mbstilesengineering', 14, 86); lift(ctx, false); });
+contact.layer(8, (ctx, w) => { lift(ctx, true); font(ctx, 'label', 8.5); ctx.fillStyle = COL.amber; spaced(ctx, 'PORTFOLIO INFORMATION', 14, 20, 1);
+  font(ctx, 'mono', 10.5); ctx.fillStyle = COL.ink; ctx.fillText('Personal design studies', 14, 46); ctx.fillText('Illustrative models only', 14, 66); ctx.fillStyle = COL.dim; ctx.fillText('github.com/mbstilesengineering', 14, 86); lift(ctx, false); });
 
 const exAbout = makeExhibit({ id:'about', name:'About', x:P3x, center:W3, R:380, yaw:0, ped:ped3, spot:spot3, hitR:400,
   titleText:'M.B. Stiles', titleSub:'portfolio · mechanisms + simulation', titleY:ped3.top + 440, panels:[about, skillPanel, contact] });
@@ -4340,19 +4341,19 @@ void main(){
     // general tolerance strip + ISO 7200 title block
     const { x, y, w, h } = TB;
     o.push(`<rect x="${x}" y="${y - 20}" width="${w}" height="20" fill="${BG}" stroke="${INK}" stroke-width="1.2"/>`);
-    o.push(T(x + 8, y - 6.5, 'DIMENSIONS IN mm · ISO 8015 · GENERAL TOLERANCES ISO 2768-mK · DO NOT SCALE · BREAK SHARP EDGES', { size: 7.8, ls: .3 }));
+    o.push(T(x + 8, y - 6.5, 'ILLUSTRATIVE STUDY ONLY · NOT VALIDATED FOR FABRICATION OR SERVICE · DIMENSIONS IN mm', { size: 7.8, ls: .3 }));
     o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BG}" stroke="${INK}" stroke-width="2.1"/>`);
     const cell = (cx, cy, cw2, ch, k, v, big) => { o.push(`<rect x="${x + cx}" y="${y + cy}" width="${cw2}" height="${ch}" fill="none" stroke="${THIN}" stroke-width=".6"/>`, T(x + cx + 5, y + cy + 9, k, { size: 6.6, c: THIN, ls: .5 }));
       if (v != null) o.push(T(x + cx + 5, y + cy + ch - (big ? 9 : 6), v, { size: big ? 14 : 9, w: big ? 600 : 400 })); };
-    cell(0, 0, 135, 28, 'RESPONSIBLE DEPT', 'Design engineering'); cell(135, 0, 135, 28, 'TECHNICAL REFERENCE', 'M.B. Stiles'); cell(270, 0, 150, 28, 'DOCUMENT TYPE', info.type); cell(420, 0, 120, 28, 'DOCUMENT STATUS', 'Released');
-    cell(0, 28, 135, 28, 'CREATED BY', 'M.B. Stiles'); cell(135, 28, 135, 28, 'APPROVED BY', 'M.B. Stiles'); cell(270, 28, 150, 28, 'DATE OF ISSUE', ISSUE); cell(420, 28, 120, 28, 'SCALE', info.scale);
+    cell(0, 0, 135, 28, 'DESIGN STUDY', 'Concept design'); cell(135, 0, 135, 28, 'TECHNICAL REFERENCE', 'M.B. Stiles'); cell(270, 0, 150, 28, 'DOCUMENT TYPE', info.type); cell(420, 0, 120, 28, 'DOCUMENT STATUS', 'Study only');
+    cell(0, 28, 135, 28, 'CREATED BY', 'M.B. Stiles'); cell(135, 28, 135, 28, 'APPROVAL', 'Not approved'); cell(270, 28, 150, 28, 'DATE OF ISSUE', ISSUE); cell(420, 28, 120, 28, 'SCALE', info.scale);
     cell(0, 56, 420, 52, 'TITLE, SUPPLEMENTARY TITLE', null);
     o.push(T(x + 6, y + 56 + 27, info.title.toUpperCase(), { size: 15, w: 700, ls: .4 }), T(x + 6, y + 56 + 44, info.sub, { size: 9.5, c: THIN }));
     cell(420, 56, 120, 52, 'PROJECTION', null);
     // third-angle symbol (ISO 5456-2): truncated cone seen from the side, then its end view to the right
     const px = x + 445, py = y + 90;
     o.push(`<g fill="none" stroke="${INK}" stroke-width="1"><path d="M${px} ${py - 6}L${px + 22} ${py - 12}V${py + 12}L${px} ${py + 6}Z"/><circle cx="${px + 52}" cy="${py}" r="12"/><circle cx="${px + 52}" cy="${py}" r="6"/></g><path d="M${px - 6} ${py}H${px + 70}M${px + 52} ${py - 17}V${py + 17}" stroke="${CEN}" stroke-width=".5" stroke-dasharray="7 2 1.5 2"/>`);
-    cell(0, 108, 175, 48, 'LEGAL OWNER', 'M.B. Stiles Engineering'); cell(175, 108, 175, 48, 'IDENTIFICATION NUMBER', null);
+    cell(0, 108, 175, 48, 'PORTFOLIO AUTHOR', 'M.B. Stiles'); cell(175, 108, 175, 48, 'IDENTIFICATION NUMBER', null);
     o.push(T(x + 181, y + 145, info.no, { size: 12.5, w: 600, ls: .5 }));
     cell(350, 108, 45, 48, 'REV', 'A'); cell(395, 108, 50, 48, 'LANG', 'en'); cell(445, 108, 50, 48, 'SHEET', `${info.n}/${info.of}`); cell(495, 108, 45, 48, 'SIZE', 'A3');
     return o;
