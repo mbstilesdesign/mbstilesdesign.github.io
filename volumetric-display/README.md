@@ -2,6 +2,10 @@
 
 Morgan Stiles · Independent computational research · December 2026
 
+![Four simulations of a moving horse using acoustic levitation, plasma points, a light sheet and an ultrasound-steered light sheet](Four-Display-Simulations.gif)
+
+The top row estimates a camera view. The bottom row shows where light would fall. Its brightness is unknown. All four panels are simulations.
+
 ![Three poses from the computational horse model, colored by depth](horse.png)
 
 A moving horse makes a demanding test for a volumetric display. Its legs cross, its silhouette changes, and the space beneath it should stay dark. How few light sources could draw that motion for several viewers at once?
